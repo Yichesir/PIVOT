@@ -1,16 +1,19 @@
-# PIVOT: A Cross-View Prior-Guided Sparse Query Framework for Cross-View Object Geo-Localization
+# PIVOT
+
+**A Cross-View Prior-Guided Sparse Query Framework for Cross-View Object Geo-Localization**
 
 Xinwang Xiao, Bo Lv, and Yingying Zhu | Shenzhen University
 
-Given a click on an object in a ground-level or drone image, PIVOT predicts a bounding box around the same object in a satellite image. It scores satellite locations by how well they match the clicked object, then uses the top-K locations to initialize object queries and candidate boxes. A Transformer decoder refines these boxes. During training, a prior alignment loss encourages high scores on the target.
+Click an object in a ground-level or drone image, and PIVOT predicts its bounding box in a satellite image. The model uses the click to score candidate locations across the satellite view. A Transformer decoder then refines boxes initialized at the top-ranked locations.
 
-## Results
-
-| Benchmark | Test Acc@0.50 |
-| --- | ---: |
-| CVOGL (ground to satellite) | 56.83% |
-| CVOGL (drone to satellite) | 75.54% |
-| VIGOR-Building | 70.27% |
+```mermaid
+flowchart TD
+    Q["Ground or drone image + target click"] --> M["Cross-view response map"]
+    S["Satellite image"] --> M
+    M --> K["Top-K locations seed object queries and boxes"]
+    K --> D["Transformer decoder refines the boxes"]
+    D --> B["Target box in the satellite image"]
+```
 
 ## Source code
 
